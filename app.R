@@ -40,8 +40,14 @@ ui <- fluidPage(
         dateInput("date","Date",format="dd M yyyy",weekstart=1,autoclose=TRUE)),
       p(class="hint","Your starting city is estimated from your browser time zone. Type a city and country for a more precise match.")),
     uiOutput("schedule"),
-    tags$footer("Times from ",tags$a(href="https://aladhan.com/","AlAdhan"),
-                " · City names are sent to AlAdhan for calculation. All times use a 24-hour clock.")
+    tags$footer(
+      div(class="credits",
+        span("Created by ", tags$a(href="https://github.com/gacatag", "Ali Oghabian")),
+        span("Alignment adapted from the ",
+             tags$a(href="https://github.com/gacatag/adhan", "adhan R package")),
+        span("Prayer times from ", tags$a(href="https://aladhan.com/", "AlAdhan"))),
+      p("Programming assistance from OpenAI Codex."),
+      p("City names are sent to AlAdhan for calculation. All times use a 24-hour clock."))
   )
 )
 

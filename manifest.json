@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "locale": "fi_FI",
+  "locale": "C",
   "platform": "4.6.2",
   "metadata": {
     "appmode": "shiny",
@@ -1073,10 +1073,10 @@
   },
   "files": {
     "app.R": {
-      "checksum": "1d0ff48979bf465e6970da7f687b8529"
+      "checksum": "31cbd38f5b2df4472072e2ea753770eb"
     },
     "monthly.R": {
-      "checksum": "2c8d256d55e35ecfbcdabf8cb5c092b1"
+      "checksum": "f290930cc4b5f8d513805287a8f20c3f"
     },
     "schedule.R": {
       "checksum": "1a5cffee97dcad1275692b11da99fb50"
@@ -1088,7 +1088,7 @@
       "checksum": "7bd5fd81558a251fa4fafb219a7e727a"
     },
     "www/style.css": {
-      "checksum": "28dad095c5c651b9aa815778e3395a96"
+      "checksum": "ff857558c7a0eb60aa141634f8552063"
     }
   },
   "users": null

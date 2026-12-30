@@ -48,5 +48,7 @@ draw_month <- function(file, times, cities, date, method, anchor) {
   }
   block(4,141,112,.12,ink)
   label(4,145,"Local clock   ·   +1 next day   /   −1 previous day",.88,ink,FALSE,TRUE)
-  label(102,145,"Source  ·  AlAdhan",.85,ink,TRUE)
+  label(95,145,"Prayer times from AlAdhan",.85,ink,TRUE)
+  label(4,148,"Alignment adapted from the adhan R package by Ali Oghabian   ·   github.com/gacatag/adhan",
+        .82,ink,FALSE,TRUE,112)
 }
