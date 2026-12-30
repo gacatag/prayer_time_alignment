@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260">
+<defs>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".45" stop-color="white"/></linearGradient>
+<mask id="m"><rect width="460" height="260" fill="url(#fade)"/></mask>
+<path id="tower" d="M-9 0l3-121-5-8h5v-17l6-20 6 20v17h5l-5 8L9 0Z"/>
+<path id="dome" d="M-54 0v-58h5Q-62-90 0-119Q62-90 49-58h5V0M-1-118v-12h2v12"/>
+<path id="star" d="M0-5L1-1 5 0 1 1 0 5-1 1-5 0-1-1Z"/>
+</defs>
+<g mask="url(#m)">
+<g fill="#ffdb92"><circle cx="270" cy="147" r="141" opacity=".06"/><circle cx="270" cy="147" r="113" opacity=".09"/><circle cx="270" cy="147" r="85" opacity=".13"/>
+<path d="M254 34a28 28 0 1 0 30 39 29 29 0 0 1-30-39"/>
+<use href="#star" x="289" y="46"/><use href="#star" x="170" y="67"/><use href="#star" x="400" y="38"/><use href="#star" x="89" y="100"/></g>
+<path fill="#67977d" d="M0 180Q90 126 222 170T460 105V260H0"/>
+<g fill="#326e61"><use href="#tower" transform="translate(145 216) scale(.7)"/><use href="#dome" transform="translate(408 210) scale(.75)"/><path d="M0 212Q132 130 256 178T460 135V260H0"/></g>
+<g fill="#103f3b"><use href="#tower" x="357" y="213"/><use href="#tower" transform="translate(197 215) scale(.86)"/><use href="#dome" x="277" y="218"/><use href="#dome" transform="translate(214 213) scale(.53)"/><use href="#dome" transform="translate(340 213) scale(.53)"/><path d="M0 240Q165 156 330 186T460 165V260H0"/></g>
+<path fill="#ecc88a" d="M267 199v-18q10-20 20 0v18M244 193v-15q5-12 10 0v15M300 193v-15q5-12 10 0v15"/>
+</g></svg>
