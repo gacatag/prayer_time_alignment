@@ -1,5 +1,6 @@
 library(shiny)
 source("schedule.R", local=TRUE)
+source("monthly.R",local=TRUE)
 
 city_field <- function(id,label,value) {
   div(class="field", tags$label(`for`=id,label),
@@ -59,6 +60,23 @@ server <- function(input, output, session) {
   }
   home <- lookup(1)
   away <- lookup(2)
+  output$month <- downloadHandler(
+    filename=function() paste0("Adhaan-",format(input$date,"%Y-%m"),"-",input$anchor,".png"),
+    contentType="image/png",
+    content=function(file) {
+      locations <- c(trimws(input$local),trimws(input$reference))
+      withProgress(message="Preparing monthly timetable…",value=0.15,{
+        tryCatch({
+          times <- monthly_times(locations,input$date,input$method,input$anchor)
+          incProgress(.65)
+          draw_month(file,times,locations,input$date,input$method,input$anchor)
+        },error=function(e) {
+          showNotification("Couldn’t create the monthly image. Check both cities and try again.",type="error")
+          stop(e)
+        })
+      })
+    }
+  )
   output$schedule <- renderUI({
     req(input$ready,input$date,input$anchor,input$method)
     names <- cities()
@@ -83,6 +101,7 @@ server <- function(input, output, session) {
     }
     div(class="results",
         div(class="summary",h2("Daily schedule"),strong(format(input$date,"%A, %d %B %Y"))),
+        downloadButton("month",paste("Download",format(input$date,"%B %Y"),"timetable · PNG"),class="monthly"),
         p(input$anchor," stays at ",strong(clock_text(mapped[input$anchor]))," in ",paste0(names[1], "."),
           "Changes show how much earlier (−) or later (+) each aligned time is than the local time."),
         div(class="scroll",tags$table(

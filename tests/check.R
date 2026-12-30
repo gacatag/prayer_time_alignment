@@ -16,3 +16,20 @@ testServer(server,{
               grepl(paste0(event,"\n"),output$schedule$html,fixed=TRUE))
   }
 })
+
+stopifnot(length(month_dates(as.Date("2024-02-15")))==29,
+          length(month_dates(as.Date("2025-02-15")))==28)
+fetch_month <- function(city,dates,method) {
+  lapply(seq_along(dates),function(i) {
+    fetch_day(city,dates[i],method)$minutes + if(city=="Helsinki") i else -i
+  })
+}
+testServer(server,{
+  session$setInputs(ready="2024-02-15",date=as.Date("2024-02-15"),local="Helsinki",
+                    reference="Mecca",anchor="Asr",method="7")
+  result <- monthly_times(c("Helsinki","Mecca"),input$date,"7","Asr")
+  stopifnot(nrow(result)==29,all(result[,"Asr"]==794+1:29),
+            all(result[,"Fajr"]==result[,"Asr"]+340-927))
+  path <- output$month
+  stopifnot(file.size(path)>1000)
+})
