@@ -80,3 +80,9 @@ tr:not(.selected) .zero{color:#506960;background:#f5f7f3}
 #locate{background:#edf6f1;color:#17665c;border:1px solid #cedbd4;border-radius:8px;padding:7px 12px;font-weight:600}
 #locate:hover{background:#dceee5}
 #locate:disabled{opacity:.65}
+.field{position:relative}
+.city-options{position:absolute;top:100%;left:0;right:0;z-index:10;list-style:none;padding:4px;margin:4px 0;background:white;border:1px solid #cedbd4;border-radius:10px;box-shadow:0 8px 20px #143d3420}
+.city-options:empty{display:none}
+.city-options li{padding:9px 10px;cursor:pointer;border-radius:6px;line-height:1.35;overflow-wrap:anywhere}
+.city-options li:hover,.city-options [aria-selected=true]{background:#e2f2eb;color:#103c37}
+.city-feedback{font-size:13px;color:#526960}

@@ -1073,7 +1073,7 @@
   },
   "files": {
     "app.R": {
-      "checksum": "30d33a217b79ac9440b8d2b2594a9ca8"
+      "checksum": "23f381a63c3151c92c30daf3c40dcf22"
     },
     "monthly.R": {
       "checksum": "f290930cc4b5f8d513805287a8f20c3f"
@@ -1082,19 +1082,22 @@
       "checksum": "1d6191819fcd40d8fa630896afa4695c"
     },
     "tests/check.R": {
-      "checksum": "5345e1eb57039511ab2c493afa12b424"
+      "checksum": "7f0d396cb766522ab263b875bb65d7c0"
     },
     "tests/location.js": {
-      "checksum": "d62d8762e52e2b1cfbed5a946c8a5e22"
+      "checksum": "245ab03b64ae5eed5f287712001b03e6"
+    },
+    "www/cities.js": {
+      "checksum": "8577c3525939e3716bee558e17920f8a"
     },
     "www/location.js": {
-      "checksum": "5333e6bc1d2a469769a9a93ae214af65"
+      "checksum": "136a7fc2d8c4a0d14539ba896a7511be"
     },
     "www/sky.svg": {
       "checksum": "7bd5fd81558a251fa4fafb219a7e727a"
     },
     "www/style.css": {
-      "checksum": "2c533539d3d287cc7fe927a5001342d5"
+      "checksum": "3f519f6a6b1fc6e5cb40fbb5cc40d296"
     }
   },
   "users": null

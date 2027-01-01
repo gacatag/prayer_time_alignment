@@ -1,12 +1,15 @@
 $(document).one('shiny:connected', function () {
-  const field = document.getElementById('local');
+  const field = document.getElementById('local-search');
   const button = document.getElementById('locate');
   const status = document.getElementById('location-status');
   const key = 'adhaan.homeCity';
   let revision = 0;
 
-  function select(value, message) {
-    $(field).val(value).trigger('change');
+  const setHome = citySearch('local', save);
+  citySearch('reference')('Mecca, Saudi Arabia');
+
+  function select(value, message, query) {
+    setHome(value, query);
     status.textContent = message;
   }
 
@@ -16,18 +19,17 @@ $(document).one('shiny:connected', function () {
     button.disabled = false;
     status.textContent = '';
   });
-  field.addEventListener('change', () => {
-    const city = field.value.trim();
+  function save({label: city, query}) {
     try {
       if (!city) localStorage.removeItem(key);
       else if (/[\p{L}]/u.test(city)) {
-        localStorage.setItem(key, city);
+        localStorage.setItem(key, query === city ? city : JSON.stringify({label: city, query}));
         status.textContent = 'City saved in this browser.';
       }
     } catch {
       status.textContent = 'City preferences unavailable in this browser.';
     }
-  });
+  }
 
   button.addEventListener('click', () => {
     if (!navigator.geolocation) {
@@ -79,8 +81,12 @@ $(document).one('shiny:connected', function () {
 
   let saved;
   try { saved = localStorage.getItem(key); } catch {}
-  if (field.value) revision++;
-  else if (saved) select(saved, 'Saved city. Clear the field to forget it.');
+  if (field.value) setHome(field.value);
+  else if (saved) {
+    let place;
+    try { place = JSON.parse(saved); } catch {} // Older versions saved plain city names.
+    select(place?.label || saved, 'Saved city. Clear the field to forget it.', place?.query);
+  }
   else estimate();
   Shiny.setInputValue('ready', new Date().toLocaleDateString('sv-SE'));
 });

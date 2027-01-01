@@ -3,19 +3,21 @@ source("schedule.R", local=TRUE)
 source("monthly.R",local=TRUE)
 
 city_field <- function(id,label,value) {
-  div(class="field", tags$label(`for`=id,label),
-      tags$input(id=id,type="text",list="cities",value=value,class="form-control",
-                 maxlength=100,autocomplete="off",placeholder="City, country"))
+  search <- paste0(id,"-search")
+  choices <- paste0(id,"-options")
+  div(class="field", tags$label(`for`=search,label),
+      tags$input(id=search,type="text",value=value,class="form-control",
+                 role="combobox",`aria-autocomplete`="list",`aria-expanded`="false",
+                 `aria-controls`=choices, maxlength=150,autocomplete="off",placeholder="City, country"),
+      tags$ul(id=choices,class="city-options",role="listbox",`aria-label`=label),
+      span(id=paste0(id,"-feedback"),class="city-feedback",role="status"))
 }
 ui <- fluidPage(
   tags$head(tags$title("Adhaan · Prayer time alignment"),
     tags$link(rel="stylesheet",href="style.css"),
+    tags$script(src="cities.js"),
     tags$script(src="location.js")
   ),
-  tags$datalist(id="cities", lapply(c("Helsinki, Finland","Mecca, Saudi Arabia","Medina, Saudi Arabia",
-    "Tehran, Iran","Stockholm, Sweden","Oslo, Norway","Tromsø, Norway","London, UK",
-    "Istanbul, Turkey","Cairo, Egypt","New York, USA","Toronto, Canada","Dubai, UAE",
-    "Karachi, Pakistan","Kuala Lumpur, Malaysia","Jakarta, Indonesia"),function(x) tags$option(value=x))),
   tags$header(div(class="brand",span("☾"),"Adhaan"),
     tags$a(href="https://gacatag.blogspot.com/2024/04/adhan-package-retreiving-and-aligning.html",
            target="_blank",rel="noopener","How alignment works ↗")),
@@ -42,13 +44,20 @@ ui <- fluidPage(
              tags$a(href="https://github.com/gacatag/adhan", "adhan R package")),
         span("Prayer times from ", tags$a(href="https://aladhan.com/", "AlAdhan"))),
       p("Programming assistance from OpenAI Codex."),
-      p("City names are sent to AlAdhan for calculation. All times use a 24-hour clock."))
+      p("City searches go to ",tags$a(href="https://open-meteo.com/","Open-Meteo"),
+        " using data from ",tags$a(href="https://www.geonames.org/","GeoNames"),
+        ". AlAdhan receives the selected coordinates or a manually entered city. All times use a 24-hour clock."))
   )
 )
 
 server <- function(input, output, session) {
   observeEvent(input$ready, updateDateInput(session,"date",value=as.Date(input$ready)),once=TRUE)
-  cities <- debounce(reactive(c(trimws(input$local),trimws(input$reference))),500)
+  places <- reactive({
+    req(input$local,input$reference)
+    list(input$local,input$reference)
+  })
+  cities <- reactive(vapply(places(), function(x) x$query, character(1)))
+  place_labels <- reactive(vapply(places(), function(x) x$label, character(1)))
   lookup <- function(index) {
     reactive({
       city <- cities()[index]
@@ -64,12 +73,12 @@ server <- function(input, output, session) {
     filename=function() paste0("Adhaan-",format(input$date,"%Y-%m"),"-",input$anchor,".png"),
     contentType="image/png",
     content=function(file) {
-      locations <- c(trimws(input$local),trimws(input$reference))
+      locations <- cities()
       withProgress(message="Preparing monthly timetable…",value=0.15,{
         tryCatch({
           times <- monthly_times(locations,input$date,input$method,input$anchor)
           incProgress(.65)
-          draw_month(file,times,locations,input$date,input$method,input$anchor)
+          draw_month(file,times,place_labels(),input$date,input$method,input$anchor)
         },error=function(e) {
           showNotification("Couldn’t create the monthly image. Check both cities and try again.",type="error")
           stop(e)
@@ -79,7 +88,7 @@ server <- function(input, output, session) {
   )
   output$schedule <- renderUI({
     req(input$ready,input$date,input$anchor,input$method)
-    names <- cities()
+    names <- place_labels()
     validate(need(length(names)==2 && all(nzchar(names)),"Enter both cities."))
     a <- home()
     b <- away()
