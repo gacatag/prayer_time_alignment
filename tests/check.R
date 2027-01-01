@@ -33,3 +33,10 @@ testServer(server,{
   path <- output$month
   stopifnot(file.size(path)>1000)
 })
+
+for (endpoint in c("calendar","timings")) {
+  period <- if (endpoint=="calendar") "2027/01" else "01-01-2027"
+  url <- location_request(endpoint,period,"66.502, 25.728","7")$url
+  stopifnot(endsWith(url,paste0(endpoint,"/",period,"?latitude=66.502&longitude=25.728&method=7")),
+            grepl("ByAddress/",location_request(endpoint,period,"Oulu","7")$url))
+}

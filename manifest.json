@@ -1073,22 +1073,28 @@
   },
   "files": {
     "app.R": {
-      "checksum": "31cbd38f5b2df4472072e2ea753770eb"
+      "checksum": "30d33a217b79ac9440b8d2b2594a9ca8"
     },
     "monthly.R": {
       "checksum": "f290930cc4b5f8d513805287a8f20c3f"
     },
     "schedule.R": {
-      "checksum": "1a5cffee97dcad1275692b11da99fb50"
+      "checksum": "1d6191819fcd40d8fa630896afa4695c"
     },
     "tests/check.R": {
-      "checksum": "1986aa0751a71c21891f4618be8d0f43"
+      "checksum": "5345e1eb57039511ab2c493afa12b424"
+    },
+    "tests/location.js": {
+      "checksum": "d62d8762e52e2b1cfbed5a946c8a5e22"
+    },
+    "www/location.js": {
+      "checksum": "5333e6bc1d2a469769a9a93ae214af65"
     },
     "www/sky.svg": {
       "checksum": "7bd5fd81558a251fa4fafb219a7e727a"
     },
     "www/style.css": {
-      "checksum": "ff857558c7a0eb60aa141634f8552063"
+      "checksum": "2c533539d3d287cc7fe927a5001342d5"
     }
   },
   "users": null

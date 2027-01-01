@@ -10,15 +10,7 @@ city_field <- function(id,label,value) {
 ui <- fluidPage(
   tags$head(tags$title("Adhaan · Prayer time alignment"),
     tags$link(rel="stylesheet",href="style.css"),
-    tags$script(HTML("
-    $(document).one('shiny:connected',function(){
-      const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
-      const city=zone && zone.includes('/') && !zone.startsWith('Etc/') ?
-        zone.split('/').pop().replace(/_/g,' ') : '';
-      if(city && city!='Helsinki') $('#local').val(city).trigger('change');
-      Shiny.setInputValue('ready',new Date().toLocaleDateString('sv-SE'));
-    });
-    "))
+    tags$script(src="location.js")
   ),
   tags$datalist(id="cities", lapply(c("Helsinki, Finland","Mecca, Saudi Arabia","Medina, Saudi Arabia",
     "Tehran, Iran","Stockholm, Sweden","Oslo, Norway","Tromsø, Norway","London, UK",
@@ -32,13 +24,16 @@ ui <- fluidPage(
         h1("Prayer time alignment"),
         p("Keep one prayer at its local time and follow another city’s intervals for the rest.")),
     div(class="settings",
-      div(class="locations",city_field("local","Your city","Helsinki, Finland"),
+      div(class="locations",city_field("local","Your city",""),
           city_field("reference","Reference city","Mecca, Saudi Arabia")),
+      div(class="location-tools",
+          tags$button(id="locate",type="button","Use my location"),
+          span(id="location-status",role="status")),
       div(class="choices",
         selectInput("anchor","Align by",events[1:8],"Dhuhr",selectize=FALSE),
         selectInput("method","Calculation method",methods,"7",selectize=FALSE),
         dateInput("date","Date",format="dd M yyyy",weekstart=1,autoclose=TRUE)),
-      p(class="hint","Your starting city is estimated from your browser time zone. Type a city and country for a more precise match.")),
+      p(class="hint","Without a saved city, GeoJS estimates your city from your IP. Use my location sends rounded coordinates to AlAdhan for this visit.")),
     uiOutput("schedule"),
     tags$footer(
       div(class="credits",
@@ -59,7 +54,6 @@ server <- function(input, output, session) {
       city <- cities()[index]
       tryCatch(fetch_day(city,input$date,input$method),
         error=function(e) {
-          message(conditionMessage(e))
           NULL
         })
     }) |> bindCache(cities()[index],input$date,input$method,cache="session")

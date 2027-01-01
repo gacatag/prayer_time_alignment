@@ -4,10 +4,22 @@ methods <- c("University of Tehran"=7, "Jafari · Ithna-Ansari"=0,
   "Muslim World League"=3, "Umm Al-Qura, Mecca"=4, "Egyptian General Authority of Survey"=5,
   "Gulf Region"=8, Kuwait=9, Qatar=10, Singapore=11, France=12, "Diyanet, Turkey"=13, Russia=14)
 
+location_request <- function(endpoint, period, city, method) {
+  parts <- trimws(strsplit(city,",",fixed=TRUE)[[1]])
+  coords <- length(parts)==2 && all(grepl("^-?[0-9]+([.][0-9]+)?$",parts))
+  path <- if (coords) endpoint else paste0(endpoint,"ByAddress")
+  req <- httr2::request(paste0("https://api.aladhan.com/v1/",path,"/",period))
+  if (coords) {
+    stopifnot(all(abs(as.numeric(parts)) <= c(90,180)))
+    req <- httr2::req_url_query(req,latitude=parts[1],longitude=parts[2])
+  } else {
+    req <- httr2::req_url_query(req,address=city)
+  }
+  httr2::req_url_query(req,method=as.character(method))
+}
+
 fetch_day <- function(city, date, method) {
-  url <- paste0("https://api.aladhan.com/v1/timingsByAddress/", format(date,"%d-%m-%Y"))
-  data <- httr2::request(url) |>
-    httr2::req_url_query(address=city, method=as.character(method)) |>
+  data <- location_request("timings",format(date,"%d-%m-%Y"),city,method) |>
     httr2::req_timeout(10) |> httr2::req_perform() |> httr2::resp_body_json()
   parse_day(data$data)
 }
@@ -44,9 +56,7 @@ month_dates <- function(date) {
 }
 
 fetch_month <- function(city, dates, method) {
-  url <- paste0("https://api.aladhan.com/v1/calendarByAddress/",format(dates[1],"%Y/%m"))
-  result <- httr2::request(url) |>
-    httr2::req_url_query(address=city, method=as.character(method)) |>
+  result <- location_request("calendar",format(dates[1],"%Y/%m"),city,method) |>
     httr2::req_timeout(25) |> httr2::req_perform() |> httr2::resp_body_json()
   days <- result$data
   keys <- vapply(days,function(d) d$date$gregorian$date,character(1))
